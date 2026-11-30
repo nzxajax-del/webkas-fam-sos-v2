@@ -96,8 +96,11 @@ const DrawerIcon = ({ name }) => {
 const AdminSkull = ({ isAssistant = false }) => <svg viewBox="0 0 32 32" aria-hidden="true" className="admin-skull-icon"><path d="M16 2 28 7v9c0 6.5-4.7 11.3-12 14C8.7 27.3 4 22.5 4 16V7Z" fill="#050505" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><text x="16" y="18.5" textAnchor="middle" fontSize="9" fontWeight="900" letterSpacing=".1" fill="currentColor" stroke="none">{isAssistant ? "ADM" : "DEV"}</text><path d="M9 22.5c2.1 1.6 4.3 2.6 7 3.5 2.7-.9 4.9-1.9 7-3.5" fill="none" stroke="currentColor" strokeWidth=".7" opacity=".9"/></svg>;
 const RankBadge = ({ rank, isAdmin = false, isAssistant = false }) => {
   if (isAdmin || isAssistant) return <span className={"rank-badge rank-admin" + (isAssistant ? " rank-admin-assistant" : "")} title={isAssistant ? "Pangkat Admin Asisten" : "Pangkat Developer"}><AdminSkull isAssistant={isAssistant} /></span>;
-  const item = rankInfo(rank);
-  return <span className={"rank-badge rank-" + item.label.toLowerCase()} title={rankNames[rank] || item.label} aria-label={(rankNames[rank] || item.label) + " (" + item.label + ")"}><RankSymbol rank={rank} /></span>;
+  // P2 and P3 are one displayed Member rank and share the P3 emblem.
+  const emblemRank = rank === "P2" || rank === "P3" ? "P3" : rank;
+  const item = rankInfo(emblemRank);
+  const label = rankNames[rank] || item.label;
+  return <span className={"rank-badge rank-" + item.label.toLowerCase()} title={label} aria-label={label + " (" + item.label + ")"}><RankSymbol rank={emblemRank} /></span>;
 };
 const csvCell = (value) => {
   let text = String(value ?? "");
