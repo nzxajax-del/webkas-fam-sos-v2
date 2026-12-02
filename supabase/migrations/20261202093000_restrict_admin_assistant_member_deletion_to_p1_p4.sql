@@ -40,7 +40,7 @@ BEGIN
   IF EXISTS (
     SELECT 1 FROM public.member_profiles
     WHERE id = v_actor AND role = 'admin_assistant' AND status = 'active'
-  ) AND target.rank_code NOT IN ('P1','P2','P3','P4') THEN
+  ) AND coalesce(target.rank_code, '') NOT IN ('P1','P2','P3','P4') THEN
     RAISE EXCEPTION 'Admin Assistant hanya dapat menghapus anggota P1 sampai P4'
       USING errcode = '42501';
   END IF;
